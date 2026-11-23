@@ -93,6 +93,10 @@ pub struct Game {
 }
 
 impl Game {
+    pub fn analytics_playing(&self) -> bool {
+        !self.show_settings && !self.show_menu && !self.show_storage && !self.reality_check
+    }
+
     pub async fn new() -> Self {
         let harness_mode = capture::capture_requested("DRAGONS_HOARD")
             || crate::game::drift::DriftConfig::from_env().is_some();

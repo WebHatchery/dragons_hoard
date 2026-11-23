@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "endpoint": "https://webhatchery.au/game_analytics/api/v1/events",
+  "game": "dragons_hoard",
+  "write_key": "hs-a8d8ae2feacba3920ef692e753735c6c0b20ef07b5255e6d"
+}
