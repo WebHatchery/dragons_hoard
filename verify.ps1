@@ -234,7 +234,7 @@ Write-Host 'The published build' -ForegroundColor Cyan
 # samples website rather than taken from the crate the games compile against, and
 # miniquad stubs anything absent instead of failing (§5.62).
 Step 'the page provides what the wasm asks for' {
-    $root = if ($env:PREVIEW_GAMES_ROOT) { $env:PREVIEW_GAMES_ROOT } else { 'D:/xampp/htdocs/games' }
+    $root = if ($env:PREVIEW_GAMES_ROOT) { $env:PREVIEW_GAMES_ROOT } else { 'E:/xampp/htdocs/games' }
     $deployed = Join-Path $root 'dragons_hoard'
     if (-not (Test-Path (Join-Path $deployed 'index.html'))) {
         Write-Host '(not published yet) ' -NoNewline -ForegroundColor DarkGray
