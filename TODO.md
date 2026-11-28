@@ -4,9 +4,9 @@ Reviewed 2026-11-16 against the current source and project plans. Agent-only wor
 ordered by priority: P1 fixes/reliability, then P2 improvements. Verification uses
 local builds and agent-driven input; investigation items are not confirmed bugs.
 
-- [ ] **P1 — Finish wager-first gameplay composition.** In `src/ui/wager.rs`, keep reels, bankroll,
-  stake, and Spin dominant; move session utilities to the menu and remove duplicate free-spin/ledger
-  facts without hiding limits or active feature state.
+- [ ] **P1 — Finish wager-first gameplay composition.** Review reels, bankroll, stake, and Spin
+  for visual dominance and remove duplicate free-spin or ledger facts without hiding limits or
+  active feature state.
 
 - [ ] **P1 — Verify responsive mode boundaries and fix reproduced geometry defects.**
   `src/ui/frame.rs::logical_size` already contains a portrait breakpoint correction. Probe both
@@ -24,7 +24,7 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
 
 - [ ] **P2 — Organize the More menu by player purpose.** Update `src/ui/menu.rs` so settings,
   help/rules, machine selection, records, and session controls have clear routes rather than a flat
-  action catalogue.
+  action catalogue. Verify the grouped routes and their shortened labels with pointer and touch input.
 
 - [ ] **P2 — Make guidance contextual and temporary.** Anchor hints to the current responsive frame
   and keep essential feature instructions reopenable; remove permanent repeated statistics/tutorial

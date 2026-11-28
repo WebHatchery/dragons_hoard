@@ -50,6 +50,17 @@ const GROUPS: [(&str, &[Screen]); 4] = [
 /// Buttons within each category use two columns where the frame permits it.
 pub const COLUMNS: usize = 2;
 
+/// Short route names fit the narrower buttons in the two-column layout.
+fn route_label(screen: Screen) -> &'static str {
+    match screen {
+        Screen::Rules => "Cabinet rules",
+        Screen::History => "Session graph",
+        Screen::Storage => "Save & recovery",
+        Screen::Waveforms => "Sound check",
+        _ => screen.label(),
+    }
+}
+
 pub fn draw(pointer: Pointer, actions: &mut Vec<UiAction>, nav: &mut Nav) {
     draw_rectangle(
         0.0,
@@ -134,7 +145,7 @@ pub fn draw(pointer: Pointer, actions: &mut Vec<UiAction>, nav: &mut Nav) {
             );
             if virtual_button(
                 slot,
-                screen.label(),
+                route_label(*screen),
                 true,
                 ButtonTone::Secondary,
                 pointer,
