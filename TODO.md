@@ -4,9 +4,9 @@ Reviewed 2026-11-16 against the current source and project plans. Agent-only wor
 ordered by priority: P1 fixes/reliability, then P2 improvements. Verification uses
 local builds and agent-driven input; investigation items are not confirmed bugs.
 
-- [ ] **P1 — Finish wager-first gameplay composition.** Review reels, bankroll, stake, and Spin
-  for visual dominance and remove duplicate free-spin or ledger facts without hiding limits or
-  active feature state.
+- [ ] **P1 - Finish wager-first gameplay composition.** The free-spin banner now presents the
+  pending plan choice without prematurely repeating a default. Review the remaining wager, reel,
+  bankroll, and ledger hierarchy and exercise the choice and Spin controls with agent input.
 
 - [ ] **P1 — Verify responsive mode boundaries and fix reproduced geometry defects.**
   `src/ui/frame.rs::logical_size` already contains a portrait breakpoint correction. Probe both

@@ -272,6 +272,12 @@ fn draw_ante(
 /// running, so the panel always says what is driving the reels.
 fn draw_feature_banner(ctx: &UiContext<'_>, content: Rect, y: f32) {
     let banner = match ctx.session.free_spins.as_ref() {
+        Some(_) if !ctx.session.free_spin_shapes(ctx.data).is_empty() => Some((
+            Color::new(0.24, 0.11, 0.04, 1.0),
+            palette::ember(),
+            "Choose your free spins".to_owned(),
+            "Choose below or tap Free Spin for default".to_owned(),
+        )),
         Some(free_spins) => Some((
             Color::new(0.24, 0.11, 0.04, 1.0),
             palette::ember(),
@@ -279,7 +285,7 @@ fn draw_feature_banner(ctx: &UiContext<'_>, content: Rect, y: f32) {
             format!(
                 "x{} wilds expand  |  won {}",
                 free_spins.multiplier(ctx.data),
-                free_spins.total_won
+                naming::credits(free_spins.total_won)
             ),
         )),
         None if ctx.session.autospin_remaining() > 0 => Some((
