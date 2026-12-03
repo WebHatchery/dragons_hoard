@@ -39,7 +39,6 @@ pub struct Game {
     ui_time: f32,
     show_paytable: bool,
     show_settings: bool,
-    fullscreen: bool,
     show_machines: bool,
     show_achievements: bool,
     show_featurebuy: bool,
@@ -116,15 +115,20 @@ impl Game {
             proofs,
         } = boot;
 
-        // Browsers require a user gesture before entering fullscreen, so the
-        // runtime starts windowed while retaining the saved preference.
-        #[cfg(target_arch = "wasm32")]
-        let fullscreen = false;
-        #[cfg(not(target_arch = "wasm32"))]
-        let fullscreen = session.preferences.shared.fullscreen && !harness_mode;
-        #[cfg(not(target_arch = "wasm32"))]
-        if fullscreen {
-            set_fullscreen(true);
+        // Volume, fullscreen and screen shake live on the shared settings
+        // page; the saved preferences seed it until the player applies it.
+        let mut session = session;
+        session.preferences.shared = macroquad_toolkit::menu::install_with_defaults(
+            &data.config.game_name,
+            macroquad_toolkit::settings::SettingsFeatures {
+                fullscreen: true,
+                effects: true,
+                ..Default::default()
+            },
+            session.preferences.shared.clone(),
+        );
+        if harness_mode {
+            set_fullscreen(false);
         }
 
         // Text size (§5.38) and the cabinet's palette (§5.43) are applied once
@@ -148,7 +152,6 @@ impl Game {
             ui_time: 0.0,
             show_paytable: false,
             show_settings: false,
-            fullscreen,
             show_machines: false,
             show_achievements: false,
             show_featurebuy: false,
@@ -218,6 +221,23 @@ impl Game {
         self.motion = Some(motion::MotionAudit::new(self.data.config.reel_count));
     }
 
+    /// React to the shared Escape menu. There is no title screen, so only
+    /// settings changes arrive here.
+    pub fn handle_menu(&mut self, event: macroquad_toolkit::menu::MenuEvent) {
+        if let macroquad_toolkit::menu::MenuEvent::SettingsApplied(shared) = event {
+            self.session.preferences.shared = shared;
+            self.sound.set_volume(self.session.preferences.sfx_volume());
+            self.music
+                .set_volume(self.session.preferences.music_volume());
+            if !self.session.preferences.shared.screen_shake {
+                self.shake.clear();
+            }
+            if let Err(error) = self.session.preferences.save(&self.data.config) {
+                self.report_persistence_error("preference save", error);
+            }
+        }
+    }
+
     pub fn update(&mut self, dt: f32) {
         self.ui_time += dt;
         self.measure_machines();
@@ -268,7 +288,9 @@ impl Game {
         for action in ui::shortcuts::actions_from_keys(self.session.celebrations.is_active()) {
             self.events.push(action);
         }
-        if is_key_pressed(KeyCode::Escape) {
+        // Escape closes open panels first; with none open it is left for
+        // the shared pause menu.
+        if self.any_screen_open() && macroquad_toolkit::menu::take_escape() {
             self.close_screens();
         }
 

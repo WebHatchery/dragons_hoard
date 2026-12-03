@@ -4,15 +4,9 @@ use macroquad::prelude::*;
 use macroquad_toolkit::capture;
 
 use dragons_hoard::game::Game;
-use dragons_hoard::ui;
 
 fn window_conf() -> Conf {
-    capture::capture_window_conf(
-        "DRAGONS_HOARD",
-        "Dragon's Hoard",
-        1920,
-        1080,
-    )
+    capture::capture_window_conf("DRAGONS_HOARD", "Dragon's Hoard", 1920, 1080)
 }
 
 #[macroquad::main(window_conf)]
@@ -46,8 +40,11 @@ async fn main() {
                 continue;
             }
             capture::run_capture_once(&config, |dt| {
-                game.update(dt);
-                game.draw();
+                if macroquad_toolkit::menu::begin_frame() {
+                    game.update(dt);
+                    game.draw();
+                    macroquad_toolkit::menu::end_frame();
+                }
             })
             .await;
         }
@@ -64,9 +61,15 @@ async fn main() {
 
     loop {
         let dt = get_frame_time().min(0.1);
-        game.update(dt);
-        game.draw();
-        analytics.update(game.analytics_playing());
+        if macroquad_toolkit::menu::begin_frame() {
+            game.update(dt);
+            game.draw();
+            macroquad_toolkit::menu::end_frame();
+        }
+        while let Some(event) = macroquad_toolkit::menu::take_event() {
+            game.handle_menu(event);
+        }
+        analytics.update(game.analytics_playing() && !macroquad_toolkit::menu::is_open());
         next_frame().await;
     }
 }

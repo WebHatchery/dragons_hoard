@@ -31,7 +31,6 @@ pub enum ActionOutcome {
     BetChanged(i64),
     PaytableToggled,
     SettingsToggled,
-    FullscreenToggled,
     MachinesToggled,
     AchievementsToggled,
     FeatureBuyToggled,
@@ -96,7 +95,6 @@ pub fn apply(
     match action {
         UiAction::TogglePaytable
         | UiAction::ToggleSettings
-        | UiAction::ToggleFullscreen
         | UiAction::ToggleMachines
         | UiAction::ToggleAchievements
         | UiAction::ToggleFeatureBuy
@@ -120,14 +118,9 @@ pub fn apply(
         | UiAction::ToggleWaveforms
         | UiAction::ToggleVision
         | UiAction::SelectMachine(_) => apply_navigation(show_paytable, action),
-        UiAction::VolumeUp
-        | UiAction::VolumeDown
-        | UiAction::MusicVolumeUp
-        | UiAction::MusicVolumeDown
-        | UiAction::CycleTextScale
+        UiAction::CycleTextScale
         | UiAction::CycleSpinSpeed
         | UiAction::CycleAutospinLength
-        | UiAction::ToggleShake
         | UiAction::ToggleParticles => apply_preferences(data, session, action),
         UiAction::NewGame | UiAction::Save | UiAction::Load | UiAction::DeleteSave => {
             ActionOutcome::Session(match action {
@@ -149,7 +142,6 @@ fn apply_navigation(show_paytable: &mut bool, action: UiAction) -> ActionOutcome
             ActionOutcome::PaytableToggled
         }
         UiAction::ToggleSettings => ActionOutcome::SettingsToggled,
-        UiAction::ToggleFullscreen => ActionOutcome::FullscreenToggled,
         UiAction::ToggleMachines => ActionOutcome::MachinesToggled,
         UiAction::ToggleAchievements => ActionOutcome::AchievementsToggled,
         UiAction::ToggleFeatureBuy => ActionOutcome::FeatureBuyToggled,
@@ -183,14 +175,9 @@ fn apply_preferences(
     action: UiAction,
 ) -> ActionOutcome {
     match action {
-        UiAction::VolumeUp => session.preferences.adjust_volume(0.1),
-        UiAction::VolumeDown => session.preferences.adjust_volume(-0.1),
-        UiAction::MusicVolumeUp => session.preferences.adjust_music_volume(0.1),
-        UiAction::MusicVolumeDown => session.preferences.adjust_music_volume(-0.1),
         UiAction::CycleTextScale => session.preferences.cycle_text_scale(),
         UiAction::CycleSpinSpeed => session.preferences.cycle_spin_speed(),
         UiAction::CycleAutospinLength => session.preferences.cycle_autospin(&data.config),
-        UiAction::ToggleShake => session.preferences.toggle_shake(),
         UiAction::ToggleParticles => session.preferences.toggle_particles(),
         _ => unreachable!("preference helper received another action"),
     }

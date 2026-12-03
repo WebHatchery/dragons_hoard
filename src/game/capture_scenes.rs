@@ -114,6 +114,8 @@ impl Game {
             "hint" => self.capture_hint_scene(),
             "keyboard" => self.capture_keyboard_scene(),
             "settings" => self.show_settings = true,
+            "pause" => macroquad_toolkit::menu::open(),
+            "shared_settings" => macroquad_toolkit::menu::open_settings(),
             "anticipation" => self.hold_a_near_miss(),
             _ => {}
         }

@@ -21,7 +21,6 @@ const ROW_HEIGHT: f32 = 52.0;
 pub fn draw(
     config: &GameConfig,
     prefs: &Preferences,
-    fullscreen: bool,
     pointer: Pointer,
     actions: &mut Vec<UiAction>,
     nav: &mut Nav,
@@ -34,7 +33,7 @@ pub fn draw(
         Color::new(0.0, 0.0, 0.0, 0.78),
     );
 
-    let panel = frame::centred_at(600.0, 118.0, 508.0);
+    let panel = frame::centred_at(600.0, 118.0, 420.0);
     // Everything drawn below is measured against this panel (§5.37).
     let _region = Region::on(panel, palette::stone());
     draw_surface(
@@ -45,37 +44,19 @@ pub fn draw(
             .with_header_divider(1.0, palette::gold_dim()),
     );
     draw_ui_text_ex(
-        "Settings",
+        "Game Options",
         panel.x + 20.0,
         panel.y + 32.0,
         TextStyle::new(21.0, palette::gold_bright()).params(),
     );
     draw_text_centered_in_box_ex(
         &format!("Version {}", config.version),
-        panel.x + 108.0,
+        panel.x + 190.0,
         panel.y + 8.0,
         90.0,
         32.0,
         TextStyle::new(13.0, palette::text_dim()),
     );
-    if virtual_button(
-        Rect::new(panel.right() - 332.0, panel.y + 2.0, 192.0, 44.0),
-        if fullscreen {
-            "Fullscreen: On"
-        } else {
-            "Fullscreen: Off"
-        },
-        true,
-        if fullscreen {
-            ButtonTone::Positive
-        } else {
-            ButtonTone::Secondary
-        },
-        pointer,
-        nav,
-    ) {
-        actions.push(UiAction::ToggleFullscreen);
-    }
     if virtual_button(
         crate::ui::close_button(panel),
         "Close",
@@ -88,35 +69,6 @@ pub fn draw(
     }
 
     let mut y = panel.y + 66.0;
-
-    // Two volume rows rather than one: the music plays constantly and the
-    // effects do not, so a player who wants one quiet rarely wants both quiet
-    // (§5.31).
-    draw_row_label(panel, y, "Sound", "master volume for every effect");
-    volume_stepper(
-        panel,
-        y,
-        prefs.shared.master_volume,
-        UiAction::VolumeDown,
-        UiAction::VolumeUp,
-        pointer,
-        actions,
-        nav,
-    );
-    y += ROW_HEIGHT;
-
-    draw_row_label(panel, y, "Music", "the four-track loop behind the reels");
-    volume_stepper(
-        panel,
-        y,
-        prefs.shared.music_volume,
-        UiAction::MusicVolumeDown,
-        UiAction::MusicVolumeUp,
-        pointer,
-        actions,
-        nav,
-    );
-    y += ROW_HEIGHT;
 
     draw_row_label(
         panel,
@@ -158,12 +110,6 @@ pub fn draw(
     }
     y += ROW_HEIGHT;
 
-    draw_row_label(panel, y, "Screen Shake", "camera kick on big wins");
-    if toggle_button(panel, y, prefs.shared.screen_shake, pointer, nav) {
-        actions.push(UiAction::ToggleShake);
-    }
-    y += ROW_HEIGHT;
-
     draw_row_label(panel, y, "Particles", "bursts on wins and features");
     if toggle_button(panel, y, prefs.particles, pointer, nav) {
         actions.push(UiAction::ToggleParticles);
@@ -185,7 +131,7 @@ pub fn draw(
 
     let footer_y = y + 50.0;
     draw_text_block(
-        "Settings are kept separately from your save — a new game keeps them.",
+        "Volume, fullscreen and shake: Escape, then Settings.",
         panel.x + 20.0,
         footer_y,
         panel.w - 40.0,
@@ -194,61 +140,6 @@ pub fn draw(
         3.0,
         palette::text_dim(),
     );
-}
-
-/// A minus/value/plus trio. Shared by the two volume rows so they cannot drift
-/// apart in layout or in what "Muted" means.
-#[allow(clippy::too_many_arguments)]
-fn volume_stepper(
-    panel: Rect,
-    y: f32,
-    value: f32,
-    down: UiAction,
-    up: UiAction,
-    pointer: Pointer,
-    actions: &mut Vec<UiAction>,
-    nav: &mut Nav,
-) {
-    let percent = (value * 100.0).round() as i32;
-    if virtual_button(
-        Rect::new(panel.right() - 218.0, y + 2.0, 48.0, 44.0),
-        "-",
-        percent > 0,
-        ButtonTone::Secondary,
-        pointer,
-        nav,
-    ) {
-        actions.push(down);
-    }
-    draw_text_centered_in_box_ex(
-        &if percent == 0 {
-            "Muted".to_owned()
-        } else {
-            format!("{}%", percent)
-        },
-        panel.right() - 166.0,
-        y + 6.0,
-        100.0,
-        36.0,
-        TextStyle::new(
-            20.0,
-            if percent == 0 {
-                palette::text_dim()
-            } else {
-                palette::gold_bright()
-            },
-        ),
-    );
-    if virtual_button(
-        Rect::new(panel.right() - 68.0, y + 2.0, 48.0, 44.0),
-        "+",
-        percent < 100,
-        ButtonTone::Secondary,
-        pointer,
-        nav,
-    ) {
-        actions.push(up);
-    }
 }
 
 fn draw_row_label(panel: Rect, y: f32, label: &str, hint: &str) {

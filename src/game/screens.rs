@@ -158,7 +158,7 @@ impl Screen {
             Screen::Limits => "Session limits",
             Screen::History => "This session's graph",
             Screen::RealityCheck => "Reality check",
-            Screen::Settings => "Settings",
+            Screen::Settings => "Game options",
             Screen::Machines => "Machines",
             Screen::Achievements => "Awards",
             Screen::FeatureBuy => "Buy a feature",
@@ -289,6 +289,12 @@ impl Game {
     }
 
     /// Lower every screen that has a flag.
+    pub(super) fn any_screen_open(&mut self) -> bool {
+        Screen::ALL
+            .into_iter()
+            .any(|screen| self.screen_flag(screen).is_some_and(|flag| *flag))
+    }
+
     pub(super) fn close_screens(&mut self) {
         for screen in Screen::ALL {
             if let Some(flag) = self.screen_flag(screen) {

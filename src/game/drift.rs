@@ -278,16 +278,10 @@ const WAGER: &[UiAction] = &[
 
 /// Settings, which a player touches once an evening.
 const SETTINGS: &[UiAction] = &[
-    UiAction::VolumeUp,
-    UiAction::VolumeDown,
-    UiAction::MusicVolumeUp,
-    UiAction::MusicVolumeDown,
     UiAction::CycleTextScale,
     UiAction::CycleSpinSpeed,
     UiAction::CycleRealityCheck,
-    UiAction::ToggleShake,
     UiAction::ToggleParticles,
-    UiAction::ToggleFullscreen,
 ];
 
 /// The presses that throw the game away.

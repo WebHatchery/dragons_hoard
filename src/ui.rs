@@ -120,7 +120,6 @@ pub enum UiAction {
     ToggleAutospin,
     TogglePaytable,
     ToggleSettings,
-    ToggleFullscreen,
     ToggleMachines,
     ToggleAchievements,
     /// Open or close the Feature Buy menu (§5.13).
@@ -150,8 +149,6 @@ pub enum UiAction {
     ChooseRite(usize),
     /// Open or close the rules panel (§5.29).
     ToggleRules,
-    MusicVolumeUp,
-    MusicVolumeDown,
     /// Open or close the session graph (§5.32).
     ToggleHistory,
     /// Open or close the session limits panel (§5.30).
@@ -176,12 +173,9 @@ pub enum UiAction {
     BuyFeature(usize),
     /// Index into `data::MACHINES`.
     SelectMachine(usize),
-    VolumeUp,
-    VolumeDown,
     CycleTextScale,
     CycleSpinSpeed,
     CycleAutospinLength,
-    ToggleShake,
     ToggleParticles,
     /// Turn over a chest in the Vault Pick (§5.10).
     PickBonus(usize),
@@ -210,7 +204,6 @@ impl UiAction {
             UiAction::ToggleAutospin => "toggle_autospin",
             UiAction::TogglePaytable => "toggle_paytable",
             UiAction::ToggleSettings => "toggle_settings",
-            UiAction::ToggleFullscreen => "toggle_fullscreen",
             UiAction::ToggleMachines => "toggle_machines",
             UiAction::ToggleAchievements => "toggle_achievements",
             UiAction::ToggleFeatureBuy => "toggle_feature_buy",
@@ -227,8 +220,6 @@ impl UiAction {
             UiAction::ChooseFreeSpinShape(..) => "choose_free_spin_shape",
             UiAction::ChooseRite(..) => "choose_rite",
             UiAction::ToggleRules => "toggle_rules",
-            UiAction::MusicVolumeUp => "music_volume_up",
-            UiAction::MusicVolumeDown => "music_volume_down",
             UiAction::ToggleHistory => "toggle_history",
             UiAction::ToggleLimits => "toggle_limits",
             UiAction::CycleLimit(..) => "cycle_limit",
@@ -243,12 +234,9 @@ impl UiAction {
             UiAction::TakeGamble => "take_gamble",
             UiAction::BuyFeature(..) => "buy_feature",
             UiAction::SelectMachine(..) => "select_machine",
-            UiAction::VolumeUp => "volume_up",
-            UiAction::VolumeDown => "volume_down",
             UiAction::CycleTextScale => "cycle_text_scale",
             UiAction::CycleSpinSpeed => "cycle_spin_speed",
             UiAction::CycleAutospinLength => "cycle_autospin_length",
-            UiAction::ToggleShake => "toggle_shake",
             UiAction::ToggleParticles => "toggle_particles",
             UiAction::PickBonus(..) => "pick_bonus",
             UiAction::DismissCelebration => "dismiss_celebration",
@@ -268,7 +256,6 @@ pub struct UiContext<'a> {
     pub save_exists: bool,
     pub show_paytable: bool,
     pub show_settings: bool,
-    pub fullscreen: bool,
     pub show_machines: bool,
     pub show_achievements: bool,
     pub show_featurebuy: bool,
@@ -368,7 +355,6 @@ fn draw_panels(ctx: &UiContext<'_>, pointer: Pointer, actions: &mut Vec<UiAction
         settings::draw(
             &ctx.data.config,
             &ctx.session.preferences,
-            ctx.fullscreen,
             pointer,
             actions,
             nav,

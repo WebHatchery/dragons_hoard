@@ -186,10 +186,6 @@ impl Preferences {
         self.shared.effective_music_volume()
     }
 
-    pub fn adjust_music_volume(&mut self, delta: f32) {
-        self.shared.music_volume = (self.shared.music_volume + delta).clamp(0.0, 1.0);
-    }
-
     pub fn autospin_spins(&self, config: &GameConfig) -> u32 {
         config
             .autospin_choices
@@ -203,13 +199,6 @@ impl Preferences {
         self.spin_speed.time_scale()
     }
 
-    /// Step the master volume by `delta`, snapped to tenths so the readout is
-    /// always a round percentage.
-    pub fn adjust_volume(&mut self, delta: f32) {
-        let stepped = (self.shared.master_volume + delta).clamp(0.0, 1.0);
-        self.shared.master_volume = (stepped * 10.0).round() / 10.0;
-    }
-
     pub fn cycle_spin_speed(&mut self) {
         self.spin_speed = self.spin_speed.next();
     }
@@ -217,10 +206,6 @@ impl Preferences {
     pub fn cycle_autospin(&mut self, config: &GameConfig) {
         let count = config.autospin_choices.len().max(1);
         self.autospin_choice = (self.autospin_choice.wrapping_add(1)) % count;
-    }
-
-    pub fn toggle_shake(&mut self) {
-        self.shared.screen_shake = !self.shared.screen_shake;
     }
 
     pub fn toggle_particles(&mut self) {

@@ -74,46 +74,15 @@ fn autospin_cycles_through_every_choice_and_wraps() {
 }
 
 #[test]
-fn volume_steps_in_tenths_and_clamps() {
-    let mut prefs = Preferences::default();
-    prefs.shared.master_volume = 0.5;
-
-    prefs.adjust_volume(0.1);
-    assert!((prefs.shared.master_volume - 0.6).abs() < 1e-6);
-
-    for _ in 0..20 {
-        prefs.adjust_volume(0.1);
-    }
-    assert_eq!(prefs.shared.master_volume, 1.0, "clamped at the top");
-
-    for _ in 0..20 {
-        prefs.adjust_volume(-0.1);
-    }
-    assert_eq!(prefs.shared.master_volume, 0.0, "clamped at the bottom");
-}
-
-#[test]
-fn silence_is_reachable() {
-    // There must be a way to turn the sound off outright — the effects are
-    // synthesised and have never been listened to.
-    let mut prefs = Preferences::default();
-    for _ in 0..20 {
-        prefs.adjust_volume(-0.1);
-    }
-
-    assert_eq!(prefs.sfx_volume(), 0.0);
-}
-
-#[test]
 fn motion_toggles_are_independent() {
     let mut prefs = Preferences::default();
 
-    prefs.toggle_shake();
-    assert!(!prefs.shared.screen_shake);
-    assert!(prefs.particles, "turning shake off kept the sparkle");
-
     prefs.toggle_particles();
     assert!(!prefs.particles);
+    assert!(
+        prefs.shared.screen_shake,
+        "turning particles off kept the shake"
+    );
 }
 
 #[test]

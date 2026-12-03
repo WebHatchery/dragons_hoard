@@ -98,7 +98,7 @@ pub(super) fn draw_header(
     }
     if virtual_button(
         nav_slot(rect, portrait, buttons_y, 2, 592.0),
-        "Settings",
+        "Options",
         true,
         ButtonTone::Secondary,
         pointer,
