@@ -56,6 +56,8 @@ impl Game {
             std::process::exit(0);
         }
 
+        macroquad_toolkit::menu::close();
+        self.close_screens();
         // A fixed seed keeps every capture reproducible run to run.
         self.session = GameSession::new(&self.data, 0xD2A6_0F1E);
         self.notifications.clear();

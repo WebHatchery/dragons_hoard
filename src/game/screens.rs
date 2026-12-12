@@ -158,7 +158,7 @@ impl Screen {
             Screen::Limits => "Session limits",
             Screen::History => "This session's graph",
             Screen::RealityCheck => "Reality check",
-            Screen::Settings => "Game options",
+            Screen::Settings => "Settings",
             Screen::Machines => "Machines",
             Screen::Achievements => "Awards",
             Screen::FeatureBuy => "Buy a feature",

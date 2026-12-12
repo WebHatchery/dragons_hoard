@@ -45,7 +45,12 @@ impl Game {
                 self.sound.play(Sfx::Click)
             }
             ActionOutcome::SettingsToggled => {
-                self.show_settings = !self.show_settings;
+                if self.show_settings {
+                    self.show_settings = false;
+                    macroquad_toolkit::menu::return_to_settings();
+                } else {
+                    macroquad_toolkit::menu::open_settings();
+                }
                 self.sound.play(Sfx::Click);
             }
             ActionOutcome::MachinesToggled => {
@@ -213,7 +218,11 @@ impl Game {
                 // The menu closes behind the choice: leaving it up would put a
                 // list of doors on top of the door just opened (§5.72).
                 self.show_menu = false;
-                self.open_screen(screen);
+                if screen == crate::game::screens::Screen::Settings {
+                    macroquad_toolkit::menu::open_settings();
+                } else {
+                    self.open_screen(screen);
+                }
                 self.sound.play(Sfx::Click);
             }
             ActionOutcome::LinesToggled => {

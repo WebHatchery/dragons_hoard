@@ -127,6 +127,10 @@ impl Game {
             },
             session.preferences.shared.clone(),
         );
+        macroquad_toolkit::menu::set_settings_page(macroquad_toolkit::menu::PauseAction {
+            id: "cabinet",
+            label: "Cabinet",
+        });
         if harness_mode {
             set_fullscreen(false);
         }
@@ -224,6 +228,9 @@ impl Game {
     /// React to the shared Escape menu. There is no title screen, so only
     /// settings changes arrive here.
     pub fn handle_menu(&mut self, event: macroquad_toolkit::menu::MenuEvent) {
+        if let macroquad_toolkit::menu::MenuEvent::Action("cabinet") = event {
+            self.show_settings = true;
+        }
         if let macroquad_toolkit::menu::MenuEvent::SettingsApplied(shared) = event {
             self.session.preferences.shared = shared;
             self.sound.set_volume(self.session.preferences.sfx_volume());
@@ -291,7 +298,14 @@ impl Game {
         // Escape closes open panels first; with none open it is left for
         // the shared pause menu.
         if self.any_screen_open() && macroquad_toolkit::menu::take_escape() {
-            self.close_screens();
+            if self.show_settings && self.show_limits {
+                self.show_limits = false;
+            } else if self.show_settings {
+                self.show_settings = false;
+                macroquad_toolkit::menu::return_to_settings();
+            } else {
+                self.close_screens();
+            }
         }
 
         let actions: Vec<UiAction> = self.events.drain().collect();

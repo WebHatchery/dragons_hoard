@@ -44,7 +44,7 @@ pub fn draw(
             .with_header_divider(1.0, palette::gold_dim()),
     );
     draw_ui_text_ex(
-        "Game Options",
+        "Cabinet",
         panel.x + 20.0,
         panel.y + 32.0,
         TextStyle::new(21.0, palette::gold_bright()).params(),
@@ -59,7 +59,7 @@ pub fn draw(
     );
     if virtual_button(
         crate::ui::close_button(panel),
-        "Close",
+        "Back",
         true,
         ButtonTone::Danger,
         pointer,
@@ -131,7 +131,7 @@ pub fn draw(
 
     let footer_y = y + 50.0;
     draw_text_block(
-        "Volume, fullscreen and shake: Escape, then Settings.",
+        "Back returns to General for sound, fullscreen and shake.",
         panel.x + 20.0,
         footer_y,
         panel.w - 40.0,
