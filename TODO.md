@@ -57,3 +57,54 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   separate Windows account was not launched; captures read the existing profile
   read-only. Mouse clicks and fullscreen changes were not manually exercised;
   saved settings were not altered.
+
+## UI Simplification
+
+Use Carriage Run’s Routes screen as a composition reference. Give the current
+choice room, show one selection in depth and leave the artwork exposed.
+On dense views aim to cut roughly half the default facts and seven in ten
+ornaments. Make lighter cuts on sparse views. Preserve the art, palette,
+type, atmosphere, focus cues, danger signals and control sizes.
+
+These are design findings from source and selected snapshots in
+`docs/verification/`. Treat fit and input risks as checks pending live
+reproduction. For each task compare before and after at desktop and minimum
+size, including the embedded browser canvas. Try long translated labels and
+enlarged text. Verify selection, disclosure, dismissal and recovery by touch
+without hover. Reflow before shrinking anything. Leave options alone.
+
+### P1
+
+- [ ] **Cabinet** (`src/ui/reels.rs`, `src/ui/wager.rs`, `src/ui/chrome.rs`, `src/ui/nav.rs`).
+  The navigation strip, line math and last result surround the reels. Fold line
+  arithmetic into wager editing and remove duplicate payout bands. Keep balance,
+  total bet, Spin, stop and session limits clear together. Check zero lines, rapid
+  play and insufficient coins.
+
+- [ ] **Bonus and wins** (`src/ui/bonus.rs`, `src/ui/holdspin.rs`, `src/ui/celebration.rs`, `src/ui/paylines.rs`).
+  Reduce stacked celebration plates and defer individual line traces to replay.
+  Keep held symbols, remaining spins, round payout and next choice on the board.
+  Check simultaneous wins and final free spin.
+
+- [ ] **Purchase, gamble and limits** (`src/ui/featurebuy.rs`, `src/ui/gamble.rs`, `src/ui/limits.rs`, `src/ui/reality.rs`, `src/ui/sessionover.rs`).
+  Remove competing feature banners and defer cabinet lore. Keep price, possible
+  loss, current result, limit warnings and decline beside equally legible choices.
+  Check cap reached during autoplay and session end.
+
+### P2
+
+- [ ] **Machine picker and rules** (`src/ui/machines.rs`, `src/ui/paytable.rs`, `src/ui/rules.rs`, `src/ui/achievements.rs`).
+  Drop repeated card surrounds and expand one paytable or achievement description.
+  Keep cabinet identity, active selection and return above the symbol list. Verify
+  long rules and switching cabinets.
+
+- [ ] **History and proof** (`src/ui/history.rs`, `src/ui/ledger.rs`, `src/ui/proof.rs`, `src/ui/waveform.rs`, `src/ui/sessions.rs`).
+  Lead with session change and rounds. Replace nested ledger boxes with aligned
+  rows. Reveal waveform and proof for a selected round. Check no history and last
+  page.
+
+### P3
+
+- [ ] **Menu and hints** (`src/ui/menu.rs`, `src/ui/hint.rs`).
+  Keep the title and entry action. Remove repeated hint backing and dismiss
+  learned instructions into rules. Check first entry and return.
