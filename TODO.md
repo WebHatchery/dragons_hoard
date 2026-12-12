@@ -37,8 +37,23 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
 
 ## Desktop resolution
 
-- [ ] **P2 - Verify and fix the actual 1920x1080 client area.** Check the default
-  window with a fresh profile and no size overrides. The recorded client output is 1904x1022. Check window borders and work-area clamping.
-  Correct any mismatch while preserving saved choices and smaller viewports.
-  Repeat the hidden capture for `shared_settings` at 1920x1080, confirm the PNG
-  dimensions and check Settings, gameplay layout and pointer alignment.
+- [x] **P2 - Verify the default request and Windows work-area limit.**
+  `src/main.rs::window_conf` requests a 1920x1080 client by default. On the
+  1920x1080 Windows desktop, its decorated window is clamped to a 1904x1022
+  client; do not force it past the taskbar/work area or change desktop settings.
+  A 1280x720 capture request similarly yields a 1264x681 client, and the shared
+  Settings page remains within that compact viewport. The menu draws and
+  hit-tests this page in the same screen-space coordinates, without the game's
+  virtual-resolution camera. No resolution picker is needed for this limit.
+- [x] **P2 - Preserve the shared and Cabinet settings routes.** The toolkit
+  Settings page remains the in-game Escape > Settings destination, exposes the
+  Fullscreen toggle, and keeps the project's Cabinet tab. The game has no
+  separate title menu; its main view starts directly at the slot machine.
+  `ui_shared_settings.png` was refreshed from the default-size hidden capture.
+  The capture harness is read-only; hashes of all 14 existing save JSON files
+  matched before and after the default capture. The page was also visually
+  checked at the compact size. The fresh-profile fallback is source-checked
+  (`Preferences::default` uses `GameSettings::default`, fullscreen off), but a
+  separate Windows account was not launched; captures read the existing profile
+  read-only. Mouse clicks and fullscreen changes were not manually exercised;
+  saved settings were not altered.
